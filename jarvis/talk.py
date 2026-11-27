@@ -27,7 +27,11 @@ def main(argv=None):
                 print("you>", said)
             if not said:
                 continue
-            reply = brain.ask(said, first=first)
+            try:
+                reply = brain.ask(said, first=first)
+            except RuntimeError as e:
+                print("jarvis> (could not reach the brain)", e)
+                continue
             first = False
             print("jarvis>", reply)
             if not args.mute:

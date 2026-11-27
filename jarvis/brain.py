@@ -9,7 +9,10 @@ def ask(text, first=True, runner=subprocess.run):
     cmd = ["claude", "-p", text]
     if not first:
         cmd.append("--continue")
-    out = runner(cmd, cwd=ROOT, capture_output=True, text=True)
+    try:
+        out = runner(cmd, cwd=ROOT, capture_output=True, text=True)
+    except FileNotFoundError:
+        raise RuntimeError("Claude Code is not installed. Get it at https://claude.com/claude-code") from None
     if out.returncode != 0:
-        raise RuntimeError(out.stderr.strip() or "claude failed")
+        raise RuntimeError((out.stderr or "").strip() or (out.stdout or "").strip() or "Claude Code failed. Run `claude` once in this folder to sign in.")
     return out.stdout.strip()

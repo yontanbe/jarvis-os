@@ -99,6 +99,22 @@ class Brain(unittest.TestCase):
         self.assertEqual(cmds[0], ["claude", "-p", "hi"])
         self.assertEqual(cmds[1], ["claude", "-p", "again", "--continue"])
 
+    def test_error_text_from_stdout_when_stderr_empty(self):
+        class R:
+            returncode, stdout, stderr = 1, "Authentication error\n", ""
+
+        with self.assertRaises(RuntimeError) as c:
+            brain.ask("hi", runner=lambda cmd, **kw: R())
+        self.assertIn("Authentication error", str(c.exception))
+
+    def test_missing_claude_binary(self):
+        def runner(cmd, **kw):
+            raise FileNotFoundError
+
+        with self.assertRaises(RuntimeError) as c:
+            brain.ask("hi", runner=runner)
+        self.assertIn("not installed", str(c.exception))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -113,6 +113,22 @@ pip install -r requirements.txt &amp;&amp; python -m jarvis.talk</pre>
   --task "תזכיר לי לצאת לפגישה של 16:00"</pre>
 <p class="sub" data-en="Or just say it: call me and give me the morning brief.">או פשוט אומרים: תתקשר אליי ותן לי את סיכום הבוקר.</p>
 
+<h2 data-en-html="It does things <span>in your apps</span>">הוא עושה דברים <span>באפליקציות שלך</span></h2>
+<p class="sub" data-en="Mail, calendar, sheets, WhatsApp and many more, through Composio. One command to set up, then you connect apps by talking.">מייל, יומן, גיליונות, וואטסאפ ועוד הרבה, דרך Composio. פקודה אחת להתקנה, ואחר כך מחברים אפליקציות בדיבור.</p>
+<pre>claude mcp add --scope user --transport http composio \
+  https://connect.composio.dev/mcp \
+  --header "x-consumer-api-key: YOUR_API_KEY"</pre>
+<div class="rules">
+  <div class="rule"><b data-en="Good morning">בוקר טוב</b><span data-en="A spoken summary of your day.">סיכום קולי של היום שלך.</span></div>
+  <div class="rule"><b data-en="Anything important in my mail?">יש משהו חשוב במייל?</b><span data-en="Only the mails that need you.">רק המיילים שצריכים אותך.</span></div>
+  <div class="rule"><b data-en="Set a meeting with Dana">תקבע פגישה עם דנה</b><span data-en="Finds a time, books after your yes.">מוצא זמן וקובע אחרי שאישרת.</span></div>
+  <div class="rule"><b data-en="Who should I get back to?">למי לחזור?</b><span data-en="Drafts the next touch for open leads.">מנסח פנייה ללידים פתוחים.</span></div>
+  <div class="rule"><b data-en="Summarize the meeting">תסכם את הפגישה</b><span data-en="Decisions, tasks, open questions.">החלטות, משימות ושאלות פתוחות.</span></div>
+  <div class="rule"><b data-en="Call me at 7:30">תתקשר אליי ב-7:30</b><span data-en="A morning call with your brief.">שיחת בוקר עם הסיכום שלך.</span></div>
+</div>
+<pre>python -m jarvis.callme --brief    <span class="c"># Jarvis phones you with the brief</span>
+python -m jarvis.doctor            <span class="c"># checks every layer</span></pre>
+
 <h2 data-en-html="Rules <span>in the code</span>">כללים <span>בתוך הקוד</span></h2>
 <div class="rules">
   <div class="rule"><b data-en="Approved numbers only">רק מספרים מאושרים</b><span data-en="A number that is not on your list is refused.">מספר שלא ברשימה שלך נדחה.</span></div>

@@ -13,6 +13,7 @@ Your own assistant, built on Claude Code. It has skills, it remembers, it talks 
 | 3. Memory | Plain markdown, opens as an Obsidian vault | `memory/` |
 | 4. Voice | Speech in and out through ElevenLabs | `jarvis/voice.py` |
 | 5. Phone | Outbound calls: ElevenLabs agent on a Twilio number | `jarvis/call.py` |
+| + Tools | Your apps, through Composio | `docs/composio.md` |
 
 Why cloud voice and not a local model: the popular local voice, Kokoro, does not ship Hebrew, and the Hebrew fine tune is licensed for non commercial use only. If you only need English you can swap `jarvis/voice.py` for a local Whisper plus Kokoro setup.
 
@@ -40,7 +41,7 @@ Jarvis will ask who you are and fill in `memory/profile.md`.
 1. Buy a voice capable number in Twilio.
 2. In ElevenLabs Agents, create an agent, paste `calls/agent-prompt.md`, and import the Twilio number.
 3. Put the agent ID and the phone number ID in `.env`.
-4. Put your own number in `CALL_ALLOWLIST`.
+4. Put your own number in `OWNER_PHONE` and in `CALL_ALLOWLIST`.
 5. Try it:
 
 ```bash
@@ -49,6 +50,53 @@ python -m jarvis.call --to +972501234567 --task "Remind me to leave for the 16:0
 ```
 
 Or just tell Jarvis: call me in Hebrew and give me the morning brief.
+
+## Connect your apps
+
+Jarvis acts in your mail, calendar, sheets and the rest through Composio, one connection for many apps. Setup takes one command: see [docs/composio.md](docs/composio.md). Then just say: connect my Gmail.
+
+## Skills that come with it
+
+| Skill | Say | What happens |
+|---|---|---|
+| morning-brief | good morning | A spoken summary of your day |
+| evening-recap | wrap up the day | What got done, what is open, what is first tomorrow |
+| remember | remember that | Saves a fact to the right memory file |
+| call | call Dana and tell her | Phones an approved number with a task |
+| connect-app | connect my calendar | Connects a new app through Composio |
+| inbox-triage | anything important in my mail | The mails that need you, read out |
+| schedule-meeting | set a meeting with | Finds a time and books it after your yes |
+| lead-follow-up | who should I get back to | Drafts the next touch for open leads |
+| meeting-recap | summarize the meeting | Decisions, tasks and open questions |
+
+A skill is one markdown file in `.claude/skills/<name>/SKILL.md`. Copy one, change the words, and Jarvis has a new ability.
+
+## Jarvis calls you
+
+```bash
+python -m jarvis.callme "Leave now for the 16:00 meeting"
+python -m jarvis.callme --brief          # builds your morning brief, then phones you with it
+```
+
+`callme` can only dial `OWNER_PHONE`, your own number, so it is safe on a schedule. `scripts/morning-call.sh` has a ready cron line for a weekday morning call.
+
+## Check your setup
+
+```bash
+python -m jarvis.doctor
+```
+
+It goes layer by layer (brain, skills, memory, voice, phone, tools) and tells you what is ready and what is left.
+
+## Options for each layer
+
+| Layer | Default here | Other ways |
+|---|---|---|
+| Brain | Claude Code | Any agent that reads `CLAUDE.md` style files, such as Codex CLI with `AGENTS.md` |
+| Memory | Markdown folder, Obsidian to browse | Sync the folder with git or iCloud to reach it from every device |
+| Voice | ElevenLabs speech to text and text to speech | Local Whisper plus Kokoro for English only, or VoiceMode as a ready voice layer for Claude Code |
+| Phone | ElevenLabs agent on a Twilio number | ElevenLabs over a SIP trunk from your local carrier, or a speech to speech model wired to Twilio |
+| Tools | Composio | Any MCP server you add to Claude Code |
 
 ## Rules built into the code
 
@@ -61,7 +109,7 @@ Automated calls are regulated differently in each country. Check the rules where
 
 ## Status
 
-The request building, the allowlist and the conversation loop are covered by tests (`python -m unittest discover -s tests`). Live voice and live calls need your own ElevenLabs and Twilio accounts and were not run as part of this repo's tests.
+52 tests cover the request building, the allowlist, the call-me guard, memory, the setup doctor, the conversation loop and the shape of every skill (`python -m unittest discover -s tests`). They run on every push. Live voice, live calls and live app actions need your own ElevenLabs, Twilio and Composio accounts and are not part of the automated tests.
 
 ## Credits
 
