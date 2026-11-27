@@ -2,7 +2,7 @@
 
 Your own assistant, built on Claude Code. It has skills, it remembers, it talks back in your language, and it can phone you.
 
-[Guide site](https://yontanbe.github.io/jarvis-os/) · [עברית](README.he.md)
+[Full guide in Hebrew](docs/guide.he.md) · [Guide site](https://yontanbe.github.io/jarvis-os/) · [עברית](README.he.md)
 
 ## The five layers
 

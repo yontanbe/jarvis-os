@@ -4,7 +4,7 @@
 
 עוזר אישי משלך, בנוי על Claude Code. יש לו סקילים, הוא זוכר, הוא עונה בקול בעברית, והוא יודע להתקשר אליך.
 
-[אתר המדריך](https://yontanbe.github.io/jarvis-os/) · [English](README.md)
+[המדריך המלא](docs/guide.he.md) · [אתר המדריך](https://yontanbe.github.io/jarvis-os/) · [English](README.md)
 
 ## חמש השכבות
 
